@@ -9,6 +9,7 @@ const products = [
 ];
 
 let cart = [];
+let user = {};
 
 // DOM Elements
 const productsGrid = document.getElementById("productsGrid");
@@ -33,7 +34,7 @@ function renderProducts() {
                 <img src="${product.image}" alt="${product.name}">
                 <div class="product-info">
                     <h3>${product.name}</h3>
-                    <p>₦${product.price.toLocaleString()}</p>
+                    <p>GH₵${product.price.toLocaleString()}</p>
                     <button class="btn ${inCart ? 'in-cart' : ''}" onclick="toggleCart(${product.id})">
                         ${inCart ? 'Remove from Cart' : 'Add to Cart'}
                     </button>
@@ -73,7 +74,7 @@ function renderCart() {
         <div class="cart-item">
             <div class="cart-item-info">
                 <h4>${item.name}</h4>
-                <p>₦${(item.price * item.quantity).toLocaleString()}</p>
+                <p>GH₵${(item.price * item.quantity).toLocaleString()}</p>
             </div>
             <div class="cart-item-controls">
                 <button onclick="changeQty(${item.id}, -1)">-</button>
@@ -171,14 +172,20 @@ checkoutBtn.addEventListener("click", () => {
     if (cart.length === 0) return alert("Your cart is empty!");
     if (!validateForm()) return;
 
+    user = {
+        name: userName.value.trim(),
+        email: userEmail.value.trim(),
+        phone: userPhone.value.trim()
+    };
+
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     cartModal.classList.remove("active");
 
     const handler = PaystackPop.setup({
-        key: 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', // Replace with your Paystack public test key
+        key: 'pk_test_feb52b5e01add8f4fd6f01b74a50b59791c7fd27',
         email: userEmail.value.trim(),
         amount: total * 100,
-        currency: "NGN",
+        currency: "GHS",
         callback: function (response) {
             showSummary();
         },
