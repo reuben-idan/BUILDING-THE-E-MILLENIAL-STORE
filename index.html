@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Millenial Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="Images/EMS.svg" alt="EMS Logo">
+        </div>
+        <nav>
+            <a href="#intro">Home</a>
+            <a href="#about">About</a>
+            <a href="#shop">Shop</a>
+        </nav>
+        <button class="cart-btn" id="cartBtn">
+            <img src="Images/cart.svg" alt="Cart">
+            <span id="cartCount">0</span>
+        </button>
+    </header>
+
+    <!-- Intro Section -->
+    <section id="intro" class="intro">
+        <div class="intro-content">
+            <h1>The Best Gadgets at the Best Prices</h1>
+            <p>Get the latest and trending gadgets that millennials across Africa love. Quality products, affordable prices.</p>
+            <a href="#shop" class="btn">Shop Now</a>
+        </div>
+        <div class="intro-image">
+            <img src="Images/heroImage.png" alt="Hero">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>E-Millenial Store is an online store dedicated to providing millennials in Africa with the latest gadgets at affordable prices. We believe everyone deserves access to quality technology.</p>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop">
+        <h2>Our Products</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="Images/EMS.svg" alt="EMS Logo">
+        </div>
+        <p>&copy; 2024 E-Millenial Store. All rights reserved.</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <h2>Shopping Cart</h2>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="user-details">
+                <h3>Your Details</h3>
+                <form id="userForm">
+                    <div class="form-group">
+                        <input type="text" id="userName" placeholder="Full Name" required>
+                        <span class="error" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="userEmail" placeholder="Email Address" required>
+                        <span class="error" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="userPhone" placeholder="Phone Number" required>
+                        <span class="error" id="phoneError"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="cart-total">
+                <h3>Total: ₦<span id="cartTotal">0</span></h3>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="continueShopping">Continue Shopping</button>
+                <button class="btn" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div class="modal-overlay" id="summaryModal">
+        <div class="modal">
+            <img src="Images/check.svg" alt="Success" class="success-icon">
+            <h2>Payment Successful!</h2>
+            <p id="summaryMessage"></p>
+            <div id="summaryItems"></div>
+            <button class="btn" id="okBtn">Ok</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
